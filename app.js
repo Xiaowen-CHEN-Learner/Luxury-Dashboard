@@ -65,7 +65,7 @@ function overview() {
   const nFounded=brands.filter(b=>b.origin==="New York").length;
   const premium=market.corridors[0];
   const sorted=[...groups].sort((a,b)=>b.latest.growth-a.latest.growth);
-  main.innerHTML='<section class="hero"><div><div class="kicker">Market overview</div><h1>New York <em>luxury.</em></h1><p>The houses, retail corridors, and listed companies behind Manhattan’s luxury market.</p><div class="hero-actions"><a class="cta" href="#houses">'+icon("houses")+'Explore brands</a><a class="outline" href="#stores">'+icon("stores")+'Find NYC stores</a></div></div></section>'+
+  main.innerHTML='<section class="hero"><div><div class="kicker">Market overview</div><h1>Manhattan <em>luxury retail</em></h1><p>Look up a Fifth Avenue boutique, compare asking rents on nearby shopping streets, or see how the brand’s parent company is doing worldwide.</p><div class="hero-actions"><a class="cta" href="#houses">'+icon("houses")+'Explore brands</a><a class="outline" href="#stores">'+icon("stores")+'Find NYC stores</a></div></div></section>'+
     '<section class="metrics" aria-label="Market indicators">'+
     metricCard("Brands covered",brands.length.toString(),nFounded+" founded in New York","houses","#houses")+
     metricCard("NYC boutiques",stores.length.toString(),"Selected addresses across "+districts.length+" corridors","shops","#stores")+
@@ -73,7 +73,7 @@ function overview() {
     metricCard("Listed groups",groups.length.toString(),"September 2026 quarterly results","financials","#financials")+'</section>'+
     '<div class="grid-two"><section class="panel"><div class="panel-headline"><div class="panel-title"><div><div class="kicker">Manhattan retail</div><h2>Retail corridors</h2></div><div class="segmented" role="group" aria-label="Corridor chart metric"><button type="button" data-metric="rent">Asking rent</button><button type="button" data-metric="availability">Availability</button></div></div><p id="corridor-unit" class="subtle"></p></div><div class="bar-chart" id="corridor-chart"></div><div class="chart-foot"><span class="caption">Q3 2026 · '+out(market.source,"Cushman & Wakefield")+'</span>'+link("stores","Corridor detail")+'</div></section>'+
     '<section class="panel"><div class="panel-headline"><div class="kicker">Company results</div><div class="panel-title"><h2>Group revenue growth</h2></div><p class="subtle">Worldwide sales · reported year-over-year change</p></div><div class="perf-list">'+sorted.map(g=>'<a class="perf-link" href="'+esc(href("financials",{group:g.name}))+'"><span class="mono-badge" aria-hidden="true">'+groupBadge(g.name)+'</span><span class="perf-name">'+esc(groupName(g.name))+'</span><span class="growth '+(g.latest.growth===0?"neutral":g.latest.growth<0?"negative":"")+'">'+pct(g.latest.growth)+'</span></a>').join("")+'</div><div class="chart-foot"><span class="caption">Three months ended September 2026</span>'+link("financials","View financials")+'</div></section></div>'+
-    '<div class="section-title"><div><div class="kicker">New York desk</div><h2>Retail field notes</h2></div></div><div class="notes">'+notesHtml()+'</div>';
+    '<div class="section-title"><div><h2>Manhattan retail news</h2></div></div><div class="notes">'+notesHtml()+'</div>';
   drawCorridors();
   document.querySelectorAll("[data-metric]").forEach(b=>b.onclick=()=>{metric=b.dataset.metric;drawCorridors();});
 }
